@@ -1,5 +1,7 @@
 # DSH Local GPU
 
+Version 0.1.3 supports DSH 0.4.0-rc.2 alongside the 0.2 series. The Cordis effect closes only this plugin’s bridge on unload, including startup races.
+
 Optional MIT plugin for the public [dsh-image-gen](https://github.com/shanliuling/dsh-image-gen) ComfyUI provider. It runs FLUX.2 klein 4B FP8 image generation/editing in a separate GPU-only ComfyUI process per job. Gemma is released before an image job and automatically reloads on the next Ollama request. The image process exits before its completed history is returned, so its weights do not remain on GPU or in an inference RAM offload cache.
 
 The lightweight loopback bridge is 8188; its private inference child uses 8189 temporarily. DSH still uses its normal 3080. No official package, launcher or ComfyUI source is modified. The bridge refuses during active classroom jobs and does not unload unrelated Ollama models. Other programs can still consume GPU memory; available-memory checks cannot guarantee a machine-wide cap.
